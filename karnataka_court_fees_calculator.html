@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Court Fees Calculator — Karnataka Court-Fees and Suits Valuation Act, 1958</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+            --text-light: #9ca3af;
+            --orange-primary: #ff7a18;
+            --orange-secondary: #ff922f;
+            --orange-light: #fff7ed;
+            --orange-border: #ffedd5;
+            --border-color: #e5e7eb;
+            --soft-bg: #f9fafb;
+            --shadow-card: 0 20px 45px -10px rgba(17, 24, 39, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 5% 10%, rgba(255, 122, 24, 0.06), transparent 35%),
+                linear-gradient(to right, rgba(229, 231, 235, 0.4) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(229, 231, 235, 0.4) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Navigation Header */
+        .header {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .logo-badge {
+            width: 36px;
+            height: 36px;
+            background-color: #0f172a;
+            color: #ffffff;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-items {
+            display: flex;
+            gap: 2.25rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-items a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            font-size: 0.925rem;
+            transition: color 0.2s;
+        }
+
+        .nav-items a:hover {
+            color: var(--orange-primary);
+        }
+
+        /* Hero Banner */
+        .hero {
+            max-width: 1100px;
+            margin: 2.5rem auto 3rem;
+            padding: 0 2rem;
+        }
+
+        .state-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            background-color: #fff7ed;
+            border: 1px solid #ffedd5;
+            color: var(--orange-primary);
+            font-size: 0.725rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+
+        .state-tag-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--orange-primary);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(3.2rem, 5.5vw, 4.8rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 span {
+            color: var(--orange-primary);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            line-height: 1.6;
+        }
+
+        .hero p strong {
+            color: var(--text-dark);
+        }
+
+        /* Main Calculator Card */
+        .wrap {
+            max-width: 980px;
+            margin: 0 auto 5rem;
+            padding: 0 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #ffffff;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 1.25rem 1.6rem;
+            border: none;
+            background: transparent;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            color: #6b7280;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .tab:hover {
+            color: var(--text-dark);
+        }
+
+        .tab.active {
+            color: var(--orange-primary);
+            border-bottom-color: var(--orange-primary);
+            background-color: #ffffff;
+        }
+
+        /* Panel Container */
+        .panel {
+            display: none;
+            padding: 2.5rem;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* Form Controls & Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            color: #374151;
+            text-transform: uppercase;
+        }
+
+        select, input[type="number"], input[type="text"] {
+            width: 100%;
+            height: 52px;
+            padding: 0 1.25rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--orange-primary);
+            box-shadow: 0 0 0 3px rgba(255, 122, 24, 0.12);
+        }
+
+        .hint-box {
+            background-color: #f9fafb;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+            font-style: italic;
+            height: 52px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Calculate Button */
+        .button {
+            margin-top: 2rem;
+            border: none;
+            border-radius: 9999px;
+            padding: 1rem 2.25rem;
+            background: linear-gradient(135deg, var(--orange-secondary), var(--orange-primary));
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 122, 24, 0.3);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 30px rgba(255, 122, 24, 0.4);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border-color);
+            background-color: #ffffff;
+            color: var(--text-dark);
+            border-radius: 9999px;
+            padding: 0.9rem 1.75rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-left: 0.75rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--soft-bg);
+        }
+
+        /* Result Display Card */
+        .result {
+            margin-top: 2rem;
+            padding: 1.75rem;
+            border: 1px solid var(--orange-border);
+            border-radius: 16px;
+            background-color: var(--orange-light);
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #c2410c;
+            text-transform: uppercase;
+        }
+
+        .result-value {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 0.2rem;
+        }
+
+        .breakdown {
+            margin-top: 1.25rem;
+            border-top: 1px solid #fed7aa;
+            padding-top: 1rem;
+            color: #4b5563;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .breakdown-card {
+            background-color: #ffffff;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #ffedd5;
+        }
+
+        .breakdown-card label {
+            font-size: 0.7rem;
+            color: var(--text-light);
+        }
+
+        .breakdown-card p {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+        }
+
+        /* Disclaimer Notice */
+        .notice {
+            margin-top: 2rem;
+            border: 1px solid var(--border-color);
+            background-color: #f9fafb;
+            border-radius: 12px;
+            padding: 1.25rem;
+            color: #6b7280;
+            font-size: 0.825rem;
+            line-height: 1.6;
+        }
+
+        /* Table Styling */
+        .fixed-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+        }
+
+        .fixed-table th, .fixed-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .fixed-table th {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #4b5563;
+            background-color: var(--soft-bg);
+            text-transform: uppercase;
+        }
+
+        /* Modal Overlay for Valuation Slip */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: none;
+            place-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.active {
+            display: grid;
+        }
+
+        .modal-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            max-width: 750px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .valuation-slip-document {
+            border: 2px solid #000;
+            padding: 2rem;
+            font-family: 'Times New Roman', Times, serif;
+            color: #000;
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        .slip-header {
+            text-align: center;
+            border-bottom: 2px double #000;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .slip-header h2 {
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .slip-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.25rem 0;
+        }
+
+        .slip-table td {
+            padding: 0.5rem;
+            vertical-align: top;
+        }
+
+        .slip-table td.lbl-col {
+            width: 40%;
+            font-weight: bold;
+        }
+
+        .slip-footer {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .valuation-slip-document, .valuation-slip-document * {
+                visibility: visible;
+            }
+            .valuation-slip-document {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <a href="#" class="logo-container">
+            <div class="logo-badge">L</div>
+            <span class="logo-text">LAWL</span>
+        </a>
+        <ul class="nav-items">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">For Startups</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="state-tag">
+            <span class="state-tag-dot"></span>
+            KARNATAKA ONLY
+        </div>
+        <h1>Court Fees <span>Calculator</span></h1>
+        <p>Based on the <strong>Karnataka Court-Fees and Suits Valuation Act, 1958</strong> — Schedule I & II — text as on 2026.</p>
+    </section>
+
+    <!-- Calculator Card -->
+    <main class="wrap">
+        <div class="card">
+            <!-- Tabs Header -->
+            <div class="tabs">
+                <button class="tab active" data-tab="advalorem">AD VALOREM SUITS</button>
+                <button class="tab" data-tab="partition">PARTITION (SEC 35)</button>
+                <button class="tab" data-tab="fixed">FIXED FEE SCHEDULE</button>
+                <button class="tab" data-tab="ni">NI ACT – CHEQUE BOUNCE</button>
+                <button class="tab" data-tab="probate">PROBATE / LETTERS</button>
+            </div>
+
+            <!-- Tab 1: Ad Valorem Suits -->
+            <section class="panel active" id="advalorem">
+                <div class="grid">
+                    <div class="field">
+                        <label for="suitType">SUIT TYPE</label>
+                        <select id="suitType"></select>
+                    </div>
+                    <div class="field">
+                        <label for="courtLevel">COURT JURISDICTION</label>
+                        <select id="courtLevel">
+                            <option value="subordinate">Civil Court / Sub Court (Junior / Senior Division)</option>
+                            <option value="district">City Civil Court / District Court</option>
+                            <option value="highcourt">High Court of Karnataka</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="dynamicFields" style="margin-top: 1.5rem;"></div>
+
+                <div style="margin-top: 1.5rem;">
+                    <button class="button" id="calculateBtn">Calculate Court Fee →</button>
+                    <button class="btn-secondary" id="slipBtn">📄 Generate Valuation Slip</button>
+                </div>
+
+                <div class="result" id="adResult"></div>
+
+                <div class="notice">
+                    <strong>Disclaimer:</strong> This calculator is based on the Karnataka Court-Fees and Suits Valuation Act, 1958 as amended. Calculations are for legal information and reference only. Actual fees may vary based on specific relief claimed and court discretion. Always verify with the court registry before filing.
+                </div>
+            </section>
+
+            <!-- Tab 2: Partition (Sec 35) -->
+            <section class="panel" id="partition">
+                <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:0.95rem;">
+                    Governed by <strong>Section 35</strong> of the Karnataka Court-Fees and Suits Valuation Act, 1958.
+                </p>
+                <div class="grid">
+                    <div class="field full">
+                        <label for="possessionStatus">POSSESSION & TITLE STATUS</label>
+                        <select id="possessionStatus">
+                            <option value="joint">Section 35(2) — Plaintiff is in JOINT POSSESSION of property (Fixed Fee)</option>
+                            <option value="excluded">Section 35(1) — Plaintiff is EXCLUDED from joint possession (Ad Valorem)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="partCourtLevel">COURT LEVEL</label>
+                        <select id="partCourtLevel">
+                            <option value="munsiff">Munsiff Court (Junior Division)</option>
+                            <option value="subcourt">Sub Court (Senior Division)</option>
+                            <option value="district">District / City Civil Court</option>
+                            <option value="highcourt">High Court of Karnataka</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="partShareVal">PLAINTIFF'S SHARE VALUE (₹)</label>
+                        <input type="number" id="partShareVal" placeholder="e.g. 2500000" min="0">
+                    </div>
+                </div>
+                <button class="button" id="partBtn">Calculate Partition Fee →</button>
+                <div class="result" id="partResult"></div>
+            </section>
+
+            <!-- Tab 3: Fixed Fee Schedule -->
+            <section class="panel" id="fixed">
+                <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:0.95rem;">
+                    Fixed fee schedule under <strong>Schedule II</strong> of the Karnataka Court-Fees and Suits Valuation Act, 1958.
+                </p>
+                <div class="field full" style="margin-bottom: 1.25rem;">
+                    <input type="text" id="fixedSearch" placeholder="Search fixed fees (e.g. Writ, Vakalatnama, Family Court, Caveat)...">
+                </div>
+                <table class="fixed-table">
+                    <thead>
+                        <tr>
+                            <th>Schedule II Article</th>
+                            <th>Proceeding / Petition Description</th>
+                            <th>Court Forum</th>
+                            <th>Fixed Fee</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fixedTableBody"></tbody>
+                </table>
+            </section>
+
+            <!-- Tab 4: NI Act Cheque Bounce -->
+            <section class="panel" id="ni">
+                <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:0.95rem;">
+                    Court fee treatment for complaints under <strong>Section 138 of the Negotiable Instruments Act, 1881</strong> in Karnataka.
+                </p>
+                <div class="grid">
+                    <div class="field">
+                        <label for="chequeAmount">CHEQUE AMOUNT (₹)</label>
+                        <input id="chequeAmount" type="number" min="0" placeholder="e.g. 250000">
+                    </div>
+                    <div class="field">
+                        <label for="niType">PROCEEDING NATURE</label>
+                        <select id="niType">
+                            <option value="criminal">Criminal Complaint before Magistrate (s.138 NI Act)</option>
+                            <option value="civil">Civil Suit for Recovery of Money (Sec 21 O.S.)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="button" id="niBtn">Calculate NI Act Fee →</button>
+                <div class="result" id="niResult"></div>
+            </section>
+
+            <!-- Tab 5: Probate / Letters -->
+            <section class="panel" id="probate">
+                <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:0.95rem;">
+                    Probate of Will, Letters of Administration & Succession Certificates under <strong>Schedule I, Articles 6 & 7</strong>.
+                </p>
+                <div class="grid">
+                    <div class="field">
+                        <label for="probType">PETITION TYPE</label>
+                        <select id="probType">
+                            <option value="probate">Probate / Letters of Administration (Schedule I, Art 6)</option>
+                            <option value="succession">Succession Certificate (Schedule I, Art 7)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="estateValue">NET VALUE OF ESTATE (₹)</label>
+                        <input id="estateValue" type="number" min="0" placeholder="e.g. 5000000">
+                    </div>
+                </div>
+                <button class="button" id="probateBtn">Calculate Probate Fee →</button>
+                <div class="result" id="probateResult"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Valuation Slip Modal -->
+    <div class="modal-overlay" id="slipModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeSlipModal">&times;</button>
+            <div class="valuation-slip-document">
+                <div class="slip-header">
+                    <h2>VALUATION SLIP</h2>
+                    <h3>[Under Section 10 of Karnataka Court-Fees and Suits Valuation Act, 1958]</h3>
+                </div>
+                <p style="margin-bottom: 1rem;"><strong>IN THE COURT OF THE <span id="slipCourt">CITY CIVIL JUDGE AT BENGALURU</span></strong></p>
+                <div style="margin-bottom: 1rem;">
+                    <strong>Suit / O.S. No:</strong> _______________ of 20___<br>
+                    <strong>Plaintiff(s):</strong> _______________________<br>
+                    <strong>Versus</strong><br>
+                    <strong>Defendant(s):</strong> _______________________
+                </div>
+                <table class="slip-table">
+                    <tr>
+                        <td class="lbl-col">1. Nature of Suit:</td>
+                        <td id="slipSuitName">Money Suit / Recovery</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl-col">2. Statutory Provision:</td>
+                        <td id="slipProvision">Section 21</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl-col">3. Subject Matter Value:</td>
+                        <td id="slipValue">₹0.00</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl-col">4. Ad Valorem Fee:</td>
+                        <td id="slipBaseFee">₹0.00</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl-col">5. Statutory Stamps:</td>
+                        <td id="slipStamps">Advocates Welfare: ₹0 | Legal Benefit: ₹0</td>
+                    </tr>
+                    <tr style="border-top: 1px solid #000; border-bottom: 2px solid #000; font-weight: bold;">
+                        <td class="lbl-col">6. TOTAL COURT FEE PAID:</td>
+                        <td id="slipTotal">₹0.00</td>
+                    </tr>
+                </table>
+                <p style="font-size: 0.85rem; margin-top: 1.5rem;">
+                    <strong>VERIFICATION:</strong> Verified at Bengaluru that the valuation statement above is true and correct per the Karnataka Court-Fees and Suits Valuation Act, 1958.
+                </p>
+                <div class="slip-footer">
+                    <div>Date: _____________<br>Place: _____________</div>
+                    <div style="text-align: right;"><br><br>___________________________<br><strong>Advocate for Plaintiff</strong></div>
+                </div>
+            </div>
+            <div style="margin-top: 1.5rem; text-align: right;">
+                <button class="button" onclick="window.print()">🖨️ Print Valuation Slip</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application JavaScript -->
+    <script>
+        // Slabs Engine
+        const SCHEDULE_I_SLABS = [
+            { max: 15000, base: 0, rate: 0.025, start: 0 },
+            { max: 75000, base: 375, rate: 0.075, start: 15000 },
+            { max: 250000, base: 4875, rate: 0.07, start: 75000 },
+            { max: 500000, base: 17125, rate: 0.065, start: 250000 },
+            { max: 750000, base: 33375, rate: 0.06, start: 500000 },
+            { max: 1000000, base: 48375, rate: 0.055, start: 750000 },
+            { max: 1500000, base: 62125, rate: 0.05, start: 1000000 },
+            { max: 2000000, base: 87125, rate: 0.045, start: 1500000 },
+            { max: 2500000, base: 109625, rate: 0.04, start: 2000000 },
+            { max: 3000000, base: 129625, rate: 0.035, start: 2500000 },
+            { max: 4000000, base: 147125, rate: 0.03, start: 3000000 },
+            { max: 5000000, base: 177125, rate: 0.025, start: 4000000 },
+            { max: 6000000, base: 202125, rate: 0.02, start: 5000000 },
+            { max: 7000000, base: 222125, rate: 0.015, start: 6000000 },
+            { max: 8000000, base: 237125, rate: 0.01, start: 7000000 },
+            { max: Infinity, base: 247125, rate: 0.005, start: 8000000 }
+        ];
+
+        const GROUPS = [
+            ['Money Claims', [
+                ['money', 'Money Recovery / Damages / Compensation', 'Section 21', 'amount', 'Fee computed on total amount claimed including interest and costs.'],
+                ['maintenance', 'Arrears of Maintenance', 'Section 22(a)', 'amount', 'Valued on total arrears claimed.'],
+                ['annuity', 'Future Maintenance / Annuity', 'Section 22(b)', 'tenTimes', 'Valued on 10 times the annual maintenance amount.']
+            ]],
+            ['Property & Possession', [
+                ['movable', 'Movable Property', 'Section 23', 'market', 'Valued on market value at date of suit.'],
+                ['decl-possession', 'Declaration + Possession', 'Section 24(a)', 'market', 'Valued on market value of property.'],
+                ['decl-injunction', 'Declaration + Consequential Injunction', 'Section 24(b)', 'halfMarket', 'Valued on ½ of market value of property.'],
+                ['cancellation', 'Cancellation of Document / Decree', 'Section 38', 'cancellation', 'Valued under Section 38 on the value of the decree/document (or the part thereof sought to be cancelled).'],
+                ['decl-other', 'Other Declaration Suits', 'Section 24(d)', 'relief', 'Valued on relief stated by plaintiff.'],
+                ['possession-sra', 'Possession under Specific Relief Act (Sec 6)', 'Section 28', 'halfAdValorem', 'Court fee is ½ of ad valorem fee on market value.'],
+                ['possession', 'Other Immovable Property Possession', 'Section 29', 'market', 'Valued on full market value of property.'],
+                ['easement', 'Easement', 'Section 30', 'halfMarket', 'Valued on ½ market value of property.'],
+                ['preemption', 'Right of Pre-emption', 'Section 31', 'preemption', 'Lesser of sale consideration and market value.']
+            ]],
+            ['Injunctions', [
+                ['injunction-title', 'Injunction — Title in Issue / Denied', 'Section 26(a)', 'halfMarket', 'Valued on ½ of market value of property.'],
+                ['injunction-simple', 'Injunction — Simple Nuisance / Disturbance', 'Section 26(b)', 'relief', 'Valued on relief value stated by plaintiff.'],
+                ['injunction-ip', 'Injunction — Trademark / Copyright / Patent', 'Section 26(c)', 'relief', 'Valued on relief value stated by plaintiff.']
+            ]],
+            ['Specific Performance', [
+                ['sp-sale', 'Specific Performance — Contract of Sale', 'Section 40(a)', 'amount', 'Valued on agreed sale consideration.'],
+                ['sp-mortgage', 'Specific Performance — Mortgage', 'Section 40(b)', 'amount', 'Valued on principal sum secured.'],
+                ['sp-lease', 'Specific Performance — Lease', 'Section 40(c)', 'lease', 'Valued on premium + annual rent.']
+            ]],
+            ['Mortgage & Accounts', [
+                ['mortgage', 'Redemption / Foreclosure of Mortgage', 'Section 32', 'amount', 'Valued on principal sum secured / amount due.'],
+                ['accounts', 'Accounts', 'Section 33', 'estimated', 'Valued on amount estimated in plaint.'],
+                ['partnership', 'Dissolution of Partnership / Accounts', 'Section 34', 'share', 'Valued on value of plaintiff share.']
+            ]],
+            ['Landlord & Tenant', [
+                ['tenant', 'Landlord / Tenant Matter (Ejectment)', 'Section 41', 'annualRent', 'Valued on rent payable for year next before suit.']
+            ]]
+        ];
+
+        const SCHEDULE_II = [
+            { art: "Art. 11(u)", desc: "Writ Petition (Single Judge)", court: "High Court", fee: 100 },
+            { art: "Art. 11(u)", desc: "Writ Appeal / PIL", court: "High Court", fee: 500 },
+            { art: "Art. 11", desc: "Matrimonial Suit (Divorce, Annulment)", court: "Family Court", fee: 100 },
+            { art: "Art. 10", desc: "Vakalatnama", court: "Subordinate Court", fee: 10 },
+            { art: "Art. 10", desc: "Vakalatnama", court: "District / City Civil", fee: 15 },
+            { art: "Art. 10", desc: "Vakalatnama", court: "High Court", fee: 25 },
+            { art: "Art. 11", desc: "Caveat Petition", court: "All Courts", fee: 50 },
+            { art: "Art. 11", desc: "Execution Petition", court: "Civil Courts", fee: 20 },
+            { art: "Art. 1", desc: "s.138 Cheque Bounce Complaint (Cheque ≤ ₹10,000)", court: "Magistrate", fee: 25 },
+            { art: "Art. 1", desc: "s.138 Cheque Bounce Complaint (Cheque > ₹1,00,000)", court: "Magistrate", fee: 100 }
+        ];
+
+        const sel = document.getElementById('suitType');
+        const fields = document.getElementById('dynamicFields');
+
+        // Populate dropdown
+        GROUPS.forEach(g => {
+            let grp = document.createElement('optgroup');
+            grp.label = g[0];
+            g[1].forEach(x => {
+                let o = document.createElement('option');
+                o.value = x[0];
+                o.textContent = x[1] + ' — ' + x[2];
+                o.dataset.engine = x[3];
+                o.dataset.help = x[4];
+                o.dataset.section = x[2];
+                grp.appendChild(o);
+            });
+            sel.appendChild(grp);
+        });
+
+        // Render Dynamic Fields
+        function renderFields() {
+            const opt = sel.selectedOptions[0];
+            const engine = opt.dataset.engine;
+            const help = opt.dataset.help;
+
+            let h = '';
+            const inputField = (id, label, ph = 'e.g. 500000') => `
+                <div class="field">
+                    <label for="${id}">${label}</label>
+                    <input id="${id}" type="number" min="0" placeholder="${ph}">
+                </div>
+            `;
+            const hintField = (text) => `
+                <div class="field">
+                    <label>&nbsp;</label>
+                    <div class="hint-box">${text}</div>
+                </div>
+            `;
+
+            switch (engine) {
+                case 'amount':
+                case 'market':
+                case 'docValue':
+                case 'relief':
+                case 'estimated':
+                    h = `<div class="grid">${inputField('valInput', 'SUIT VALUE / CLAIM AMOUNT (₹)')}${hintField(help)}</div>`;
+                    break;
+                case 'cancellation':
+                    h = `<div class="grid">
+                        <div class="field">
+                            <label for="cancelScope">SCOPE OF CANCELLATION</label>
+                            <select id="cancelScope">
+                                <option value="whole">Cancelling Whole Decree / Document</option>
+                                <option value="part">Cancelling Part of Decree / Document</option>
+                            </select>
+                        </div>
+                        ${inputField('valInput', 'FULL VALUE OF DECREE / DOCUMENT (₹)', 'e.g. 3000000')}
+                        <div class="field" id="cancelPartWrapper" style="display:none;">
+                            <label for="valInput2">PART VALUE SOUGHT TO BE CANCELLED (₹)</label>
+                            <input id="valInput2" type="number" min="0" placeholder="e.g. 1000000">
+                        </div>
+                        ${hintField(help)}
+                    </div>`;
+                    break;
+                case 'tenTimes':
+                    h = `<div class="grid">${inputField('valInput', 'ANNUAL MAINTENANCE AMOUNT (₹)', 'e.g. 120000')}${hintField(help)}</div>`;
+                    break;
+                case 'halfMarket':
+                case 'halfAdValorem':
+                    h = `<div class="grid">${inputField('valInput', 'TOTAL MARKET VALUE (₹)', 'e.g. 5000000')}${hintField(help)}</div>`;
+                    break;
+                case 'preemption':
+                    h = `<div class="grid">${inputField('valInput', 'SALE CONSIDERATION (₹)', 'e.g. 4000000')}${inputField('valInput2', 'MARKET VALUE (₹)', 'e.g. 3500000')}</div>`;
+                    break;
+                case 'lease':
+                    h = `<div class="grid">${inputField('valInput', 'PREMIUM AMOUNT (₹)', 'e.g. 100000')}${inputField('valInput2', 'ANNUAL RENT (₹)', 'e.g. 120000')}</div>`;
+                    break;
+                case 'share':
+                    h = `<div class="grid">${inputField('valInput', 'TOTAL ASSETS VALUE (₹)', 'e.g. 5000000')}${inputField('valInput2', 'PLAINTIFF SHARE (%)', 'e.g. 25')}</div>`;
+                    break;
+                case 'annualRent':
+                    h = `<div class="grid">${inputField('valInput', 'ANNUAL RENT (NEXT BEFORE SUIT) (₹)', 'e.g. 240000')}${hintField(help)}</div>`;
+                    break;
+                default:
+                    h = `<div class="grid">${inputField('valInput', 'SUIT VALUE (₹)')}${hintField(help)}</div>`;
+            }
+            fields.innerHTML = h;
+
+            const cancelScope = document.getElementById('cancelScope');
+            if (cancelScope) {
+                cancelScope.addEventListener('change', () => {
+                    const partWrap = document.getElementById('cancelPartWrapper');
+                    if (partWrap) partWrap.style.display = (cancelScope.value === 'part') ? 'flex' : 'none';
+                });
+            }
+        }
+
+        sel.addEventListener('change', renderFields);
+        renderFields();
+
+        // Populate Fixed Directory Table
+        const fixedTbody = document.getElementById('fixedTableBody');
+        function renderFixedTable(data) {
+            fixedTbody.innerHTML = '';
+            data.forEach(x => {
+                let tr = document.createElement('tr');
+                tr.innerHTML = `<td><strong>${x.art}</strong></td><td>${x.desc}</td><td>${x.court}</td><td><strong>₹${x.fee}</strong></td>`;
+                fixedTbody.appendChild(tr);
+            });
+        }
+        renderFixedTable(SCHEDULE_II);
+
+        document.getElementById('fixedSearch')?.addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            renderFixedTable(SCHEDULE_II.filter(x => x.desc.toLowerCase().includes(q) || x.art.toLowerCase().includes(q)));
+        });
+
+        // Tab Switching
+        document.querySelectorAll('.tab').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+                document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            };
+        });
+
+        // Money & Ad Valorem Calculation
+        function moneyFormat(n) {
+            return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(n);
+        }
+
+        function calculateSlabFee(v) {
+            if (v <= 0) return { fee: 0, rate: 0 };
+            let s = SCHEDULE_I_SLABS.find(x => v <= x.max) || SCHEDULE_I_SLABS[SCHEDULE_I_SLABS.length - 1];
+            return { fee: s.base + (v - s.start) * s.rate, rate: s.rate };
+        }
+
+        document.getElementById('calculateBtn').onclick = () => {
+            const opt = sel.selectedOptions[0];
+            const engine = opt.dataset.engine;
+            const section = opt.dataset.section;
+            const val1 = Number(document.getElementById('valInput')?.value || 0);
+            const val2 = Number(document.getElementById('valInput2')?.value || 0);
+
+            if (val1 <= 0) return alert('Please enter a valid amount / value.');
+
+            let chargeable = val1;
+            if (engine === 'cancellation') {
+                const scope = document.getElementById('cancelScope')?.value;
+                if (scope === 'part') {
+                    if (val2 <= 0) return alert('Please enter the part value sought to be cancelled.');
+                    chargeable = val2;
+                } else {
+                    chargeable = val1;
+                }
+            } else if (engine === 'tenTimes') chargeable = val1 * 10;
+            else if (engine === 'halfMarket') chargeable = val1 * 0.5;
+            else if (engine === 'preemption') chargeable = Math.min(val1, val2 || val1);
+            else if (engine === 'lease') chargeable = val1 + val2;
+            else if (engine === 'share') chargeable = val1 * ((val2 || 100) / 100);
+
+            let res = calculateSlabFee(chargeable);
+            let baseFee = res.fee;
+            if (engine === 'halfAdValorem') baseFee = baseFee * 0.5;
+
+            const courtLevel = document.getElementById('courtLevel').value;
+            let welfare = (courtLevel === 'highcourt') ? 25 : 10;
+            let benefit = (courtLevel === 'subordinate') ? 10 : 100;
+            let total = baseFee + welfare + benefit;
+
+            const adResult = document.getElementById('adResult');
+            adResult.className = 'result show';
+            adResult.innerHTML = `
+                <div class="result-label">TOTAL COURT FEE PAYABLE</div>
+                <div class="result-value">${moneyFormat(total)}</div>
+                <div class="breakdown">
+                    <strong>Statutory Provision:</strong> ${section} & Schedule I, Article 1<br>
+                    <strong>Chargeable Suit Value:</strong> ${moneyFormat(chargeable)}<br>
+                    <strong>Marginal Slab Rate:</strong> ${(res.rate * 100).toFixed(2)}%
+                    <div class="breakdown-grid">
+                        <div class="breakdown-card"><label>Ad Valorem Base Fee</label><p>${moneyFormat(baseFee)}</p></div>
+                        <div class="breakdown-card"><label>Advocates Welfare Stamp</label><p>${moneyFormat(welfare)}</p></div>
+                        <div class="breakdown-card"><label>Legal Benefit Fund Stamp</label><p>${moneyFormat(benefit)}</p></div>
+                    </div>
+                </div>
+            `;
+        };
+
+        // Partition Calculation
+        document.getElementById('partBtn').onclick = () => {
+            const status = document.getElementById('possessionStatus').value;
+            const court = document.getElementById('partCourtLevel').value;
+            const shareVal = Number(document.getElementById('partShareVal').value || 0);
+
+            let fee = 0;
+            let text = '';
+            if (status === 'joint') {
+                fee = (court === 'munsiff') ? 30 : (court === 'subcourt') ? 50 : (court === 'district') ? 100 : 200;
+                text = `Fixed court fee under Section 35(2) for joint possession in ${court.toUpperCase()} court.`;
+            } else {
+                if (shareVal <= 0) return alert('Enter plaintiff share value.');
+                let r = calculateSlabFee(shareVal);
+                fee = r.fee;
+                text = `Ad valorem court fee under Section 35(1) on share value ${moneyFormat(shareVal)}.`;
+            }
+
+            const r = document.getElementById('partResult');
+            r.className = 'result show';
+            r.innerHTML = `<div class="result-label">PARTITION FEE PAYABLE</div><div class="result-value">${moneyFormat(fee)}</div><div class="breakdown">${text}</div>`;
+        };
+
+        // NI Act Calculation
+        document.getElementById('niBtn').onclick = () => {
+            const amt = Number(document.getElementById('chequeAmount').value || 0);
+            const type = document.getElementById('niType').value;
+            if (amt <= 0) return alert('Enter cheque amount.');
+
+            let fee = 0;
+            let text = '';
+            if (type === 'criminal') {
+                fee = (amt <= 10000) ? 25 : (amt <= 100000) ? 50 : 100;
+                text = `Fixed court fee under Schedule II Article 1 for s.138 criminal complaint on cheque of ${moneyFormat(amt)}.`;
+            } else {
+                let r = calculateSlabFee(amt);
+                fee = r.fee;
+                text = `Civil recovery suit (Sec 21) ad valorem court fee on ${moneyFormat(amt)}.`;
+            }
+
+            const r = document.getElementById('niResult');
+            r.className = 'result show';
+            r.innerHTML = `<div class="result-label">NI ACT COURT FEE</div><div class="result-value">${moneyFormat(fee)}</div><div class="breakdown">${text}</div>`;
+        };
+
+        // Probate Calculation
+        document.getElementById('probateBtn').onclick = () => {
+            const v = Number(document.getElementById('estateValue').value || 0);
+            if (v <= 0) return alert('Enter estate value.');
+
+            let fee = (v <= 1000) ? 0 : (v <= 50000) ? v * 0.025 : (v <= 200000) ? v * 0.04 : (v <= 500000) ? v * 0.05 : v * 0.06;
+            const r = document.getElementById('probateResult');
+            r.className = 'result show';
+            r.innerHTML = `<div class="result-label">PROBATE FEE PAYABLE</div><div class="result-value">${moneyFormat(fee)}</div><div class="breakdown">Schedule I, Article 6/7 calculation on net estate value ${moneyFormat(v)}.</div>`;
+        };
+
+        // Valuation Slip Modal
+        const slipModal = document.getElementById('slipModal');
+        document.getElementById('slipBtn').onclick = () => {
+            const opt = sel.selectedOptions[0];
+            const engine = opt?.dataset.engine;
+            document.getElementById('slipSuitName').textContent = opt ? opt.textContent : 'Money Suit';
+            document.getElementById('slipProvision').textContent = opt ? opt.dataset.section : 'Section 21';
+            const val1 = Number(document.getElementById('valInput')?.value || 0);
+            const val2 = Number(document.getElementById('valInput2')?.value || 0);
+
+            let chargeable = val1;
+            if (engine === 'cancellation' && document.getElementById('cancelScope')?.value === 'part') {
+                chargeable = val2;
+            }
+
+            let res = calculateSlabFee(chargeable);
+
+            document.getElementById('slipValue').textContent = moneyFormat(chargeable);
+            document.getElementById('slipBaseFee').textContent = moneyFormat(res.fee);
+            document.getElementById('slipTotal').textContent = moneyFormat(res.fee + 110);
+            slipModal.classList.add('active');
+        };
+
+        document.getElementById('closeSlipModal').onclick = () => slipModal.classList.remove('active');
+    </script>
+</body>
+</html>
